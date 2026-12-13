@@ -74,3 +74,4 @@ summary{cursor:pointer;font-weight:600}
 #launcher .feat{background:transparent;border:0;padding:0}
 @media (max-width:760px){.feat,.feats .feat:nth-child(even){flex-direction:column;align-items:stretch;gap:14px}.feat-img,.feat-img.tall{flex:none}.feat-img.tall img{max-width:320px;margin:0 auto}.feat-txt h4{font-size:19px}}
 @media (max-width:480px){.feat-txt .cols{columns:1}}
+.yt{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#000}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.yt-link{display:inline-block;margin-top:8px;color:var(--acc);font-weight:700;text-decoration:none}.yt-link:hover{text-decoration:underline}
