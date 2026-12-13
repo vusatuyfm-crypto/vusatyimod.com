@@ -167,7 +167,20 @@
   </div>
 
   <div class="feat">
-    <a class="feat-img" href="/img/shots/stadion-dynamo-1.jpg"><img src="/img/shots/stadion-dynamo-1.jpg" alt="Стадіон «Динамо» ім. Лобановського у FC 27 — ВУСАТИЙ MOD" loading="lazy" width="1280" height="719"></a>
+    <div class="feat-img slider" data-slider>
+      <div class="sl-track">
+        <figure><img src="/img/shots/stadion-dynamo-1.jpg" alt="Стадіон «Динамо» ім. Лобановського у FC 27 — ВУСАТИЙ MOD" loading="lazy" width="1280" height="719"><figcaption>«Динамо» ім. Лобановського</figcaption></figure>
+        <figure><img src="/img/shots/stadion-dynamo-2.jpg" alt="Матч Динамо — Кривбас на стадіоні Лобановського у FC 27" loading="lazy" width="1280" height="719"><figcaption>«Динамо» ім. Лобановського — матч</figcaption></figure>
+        <figure><img src="/img/shots/stadion-dnipro-arena.jpg" alt="«Дніпро-Арена» з банером ультрас у FC 27" loading="lazy" width="1280" height="719"><figcaption>«Дніпро-Арена»</figcaption></figure>
+        <figure><img src="/img/shots/stadion-ukraina-karpaty.jpg" alt="Стадіон «Україна» Карпат з табло у FC 27" loading="lazy" width="1280" height="599"><figcaption>«Україна» (Карпати)</figcaption></figure>
+        <figure><img src="/img/shots/stadion-nika.jpg" alt="КСК «Ніка» Олександрії у FC 27" loading="lazy" width="1280" height="719"><figcaption>КСК «Ніка» (Олександрія)</figcaption></figure>
+        <figure><img src="/img/shots/stadion-obolon-arena.jpg" alt="«Оболонь Арена» — вихід команд у FC 27" loading="lazy" width="1280" height="719"><figcaption>«Оболонь Арена»</figcaption></figure>
+        <figure><img src="/img/shots/match-vykhid-komand.jpg" alt="Вихід команд і банери ВУСАТИЙ FM на стадіоні у FC 27" loading="lazy" width="1280" height="716"><figcaption>Вихід команд</figcaption></figure>
+      </div>
+      <button class="sl-btn prev" type="button" aria-label="Попереднє фото">‹</button>
+      <button class="sl-btn next" type="button" aria-label="Наступне фото">›</button>
+      <div class="sl-dots"></div>
+    </div>
     <div class="feat-txt">
       <p class="tag">🏟️ 9 нових стадіонів</p>
       <h4>Українські стадіони, яких немає в грі</h4>
@@ -451,5 +464,19 @@
     <p class="small">Неофіційна фанатська модифікація. EA SPORTS FC — торгова марка Electronic Arts; назви клубів і ліг належать їхнім власникам.</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('[data-slider]').forEach(function(s){
+  var t=s.querySelector('.sl-track'),n=t.children.length,d=s.querySelector('.sl-dots');
+  for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Фото '+(i+1));(function(k){b.onclick=function(){go(k)}})(i);d.appendChild(b)}
+  var idx=0;
+  function go(k){idx=(k+n)%n;t.scrollTo({left:idx*t.clientWidth,behavior:'smooth'});paint()}
+  function paint(){[].forEach.call(d.children,function(b,i){b.classList.toggle('on',i===idx)})}
+  function mark(){idx=Math.round(t.scrollLeft/t.clientWidth);paint()}
+  s.querySelector('.prev').onclick=function(){go(idx-1)};
+  s.querySelector('.next').onclick=function(){go(idx+1)};
+  t.addEventListener('scroll',function(){clearTimeout(t._m);t._m=setTimeout(mark,150)});
+  mark();
+});
+</script>
 </body>
 </html>
