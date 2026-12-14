@@ -81,3 +81,7 @@ summary{cursor:pointer;font-weight:600}
 .intro>.feat{background:transparent;border:0;padding:0}.intro h3.inside{margin-top:30px}
 .fc27-box{margin:26px 0;padding:22px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.02)}.fc27-box h2{margin-top:0}@media (max-width:760px){.fc27-box{padding:14px}}
 .slider.tall .sl-track img{aspect-ratio:3/4;object-fit:contain;background:#0b1a2a}.slider.tall figcaption{display:none}
+
+/* захист фото */
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+

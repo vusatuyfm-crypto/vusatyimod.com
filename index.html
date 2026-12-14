@@ -542,6 +542,14 @@ document.querySelectorAll('[data-slider]').forEach(function(s){
   box.addEventListener('touchstart',function(ev){sx=ev.touches[0].clientX},{passive:true});
   box.addEventListener('touchend',function(ev){var dx=ev.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
 })();
+/* захист фото: без меню правої кнопки, перетягування й збереження */
+(function(){
+  function onImg(e){return e.target&&e.target.closest&&e.target.closest('img,.lb,.feat-img,.slider,.shots,.gallery')}
+  document.addEventListener('contextmenu',function(e){if(onImg(e))e.preventDefault()});
+  document.addEventListener('dragstart',function(e){if(onImg(e))e.preventDefault()});
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'))e.preventDefault()});
+  document.querySelectorAll('img').forEach(function(i){i.setAttribute('draggable','false')});
+})();
 </script>
 </body>
 </html>
