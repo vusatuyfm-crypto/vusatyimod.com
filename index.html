@@ -301,7 +301,7 @@
   </div>
 
   <div class="s-video">
-    <div class="yt vsoon"><img src="/img/pro/video-pro.webp" alt="Обличчя гравців у ВУСАТИЙ MOD PRO для FC 27: Климчук, Мендоза, Волошин, Харатін, Одінака" width="1280" height="720"><div><b>Відеоогляд PRO</b><span>Скоро на цьому місці</span></div></div>
+    <div class="yt vsoon" data-yt="ZI3kKKN1W7I" data-koly="2026-12-30T17:03:00+02:00"><img src="/img/pro/video-pro.webp" alt="Обличчя гравців у ВУСАТИЙ MOD PRO для FC 27: Климчук, Мендоза, Волошин, Харатін, Одінака" width="1280" height="720"><div><b>Відеоогляд PRO</b><span>Вийде 30 грудня о 17:00</span></div></div>
     <a class="yt-link" href="https://www.youtube.com/@ytvfm" target="_blank" rel="me noopener">▶ YouTube-канал, де вийде огляд</a>
   </div>
 
@@ -897,6 +897,16 @@ document.querySelectorAll('[data-pg]').forEach(function(g){
   document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='s'||e.key==='S'))e.preventDefault()});
   document.querySelectorAll('img').forEach(function(i){i.setAttribute('draggable','false')});
 })();
-</script>
+/* відеоогляд PRO: до виходу стоїть заставка, після — плеєр (час і код відео пише skladaty.py) */
+document.querySelectorAll('.yt[data-koly]').forEach(function(v){
+  var t=Date.parse(v.getAttribute('data-koly')),k=v.getAttribute('data-yt');
+  (function pokaz(){
+    var d=t-Date.now();if(d>0){setTimeout(pokaz,Math.min(d+1000,3600000));return}
+    var f=document.createElement('iframe'),a=v.nextElementSibling;
+    f.title='ВУСАТИЙ MOD PRO: огляд для FC 27';f.loading='lazy';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.referrerPolicy='strict-origin-when-cross-origin';f.allowFullscreen=true;
+    f.src='https://www.youtube-nocookie.com/embed/'+k;v.classList.remove('vsoon');v.textContent='';v.appendChild(f);
+    if(a&&a.classList.contains('yt-link')){a.href='https://www.youtube.com/watch?v='+k;a.textContent='▶ Дивитись відео на YouTube'}
+  })();
+});</script>
 </body>
 </html>
